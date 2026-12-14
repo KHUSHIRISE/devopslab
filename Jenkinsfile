@@ -26,11 +26,11 @@ pipeline{
       }
     }
   }
-  post{
-    success{
-      echo 'ci pipi line successfully available the image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is pushed successfully'
+  post {
+        success {
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
     }
-  }
 }
 
   
