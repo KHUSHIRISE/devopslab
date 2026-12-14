@@ -17,7 +17,7 @@ pipeline{
     }
     stage('3.Build &Tag the DockerImage'){
       steps{
-        bat'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+        bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
       }
     }
     stage('4.Push the DockerImage'){
