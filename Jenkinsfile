@@ -1,0 +1,37 @@
+pipeline{
+  agent any
+  environment{
+    REGISTRY="localhost:5000"
+    IMAGE_NAME="abh-app"
+  }
+  stages{
+    stage('1.Checkout Code'){
+      steps{
+        checkout scm
+      }
+    }
+    stage('2.Application Build & Test'){
+      steps{
+        bat'c//user//vvce//python.exe'
+      }
+    }
+    stage('3.Build &Tag the DockerImage'){
+      steps{
+        bat'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+      }
+    }
+    stage('4.Push the DockerImage'){
+      steps{
+        bat'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+      }
+    }
+  }
+  post{
+    success{
+      echo 'ci pipi line successfully available the image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is pushed successfully'
+    }
+  }
+}
+
+  
+    
