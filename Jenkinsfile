@@ -12,7 +12,7 @@ pipeline{
     }
     stage('2.Application Build & Test'){
       steps{
-        bat'c//user//vvce//python.exe'
+        bat'C:\\Users\\student\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe'
       }
     }
     stage('3.Build &Tag the DockerImage'){
