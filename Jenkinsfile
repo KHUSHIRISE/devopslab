@@ -22,7 +22,7 @@ pipeline{
     }
     stage('4.Push the DockerImage'){
       steps{
-        bat'docker push${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+        bat'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
       }
     }
   }
